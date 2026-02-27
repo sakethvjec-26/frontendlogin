@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="display:block; background: #f8fafc;">
+    <div class="dash-layout">
+        <aside class="sidebar">
+            <h2 id="display-name">User</h2>
+            <button onclick="logout()" style="background:#ef4444; color:white; border:none; padding:10px; cursor:pointer;">Logout</button>
+        </aside>
+
+        <main class="main-area">
+            <h1>Hello, <span id="user-span">Guest</span>! 👋</h1>
+            <p>Welcome to your secure dashboard hosted on GitHub.</p>
+        </main>
+    </div>
+
+    <script>
+        // Get username from browser storage
+        const user = localStorage.getItem('username');
+        if (!user) {
+            window.location.href = 'index.html'; // Redirect if not logged in
+        } else {
+            document.getElementById('user-span').innerText = user;
+        }
+
+        function logout() {
+            localStorage.removeItem('username');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
